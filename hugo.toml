@@ -1,5 +1,55 @@
-baseURL = 'https://essentialist-app.github.io/site'
+baseURL = 'https://essentialist.app/'
 languageCode = 'en-us'
-title = 'Essentialist'
+title = 'Essentialist — Plain-Text Markdown Flashcards with FSRS'
 theme = 'PaperMod'
 cleanDestinationDir = true
+disableKinds = ['taxonomy', 'term']
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  env = 'production'
+  description = 'Local-first spaced repetition flashcards in plain Markdown, powered by FSRS. Free, open-source apps for Linux, macOS, Windows, Android, and terminal.'
+  author = 'Ludovic Guegan'
+  keywords = ['spaced repetition', 'flashcards', 'markdown', 'FSRS', 'LaTeX', 'Anki alternative', 'local-first', 'TUI', 'flashdown']
+  images = ['og-card.png']
+  ShowBreadCrumbs = false
+  ShowPostNavLinks = false
+  hideMeta = true
+
+[params.label]
+  text = 'Essentialist'
+  icon = '/favicon.svg'
+  iconHeight = 28
+
+[params.assets]
+  favicon = 'favicon.ico'
+  favicon16x16 = 'favicon-16x16.png'
+  favicon32x32 = 'favicon-32x32.png'
+  apple_touch_icon = 'apple-touch-icon.png'
+  safari_pinned_tab = 'favicon.svg'
+
+[[menu.main]]
+  identifier = 'download'
+  name = 'Download'
+  url = '#download'
+  weight = 10
+
+[[menu.main]]
+  identifier = 'syntax'
+  name = 'Syntax'
+  url = '#syntax'
+  weight = 20
+
+[[menu.main]]
+  identifier = 'flashdown'
+  name = 'Flashdown TUI'
+  url = '#flashdown'
+  weight = 30
+
+[[menu.main]]
+  identifier = 'github'
+  name = 'GitHub'
+  url = 'https://github.com/essentialist-app/essentialist'
+  weight = 40
