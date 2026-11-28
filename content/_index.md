@@ -1,102 +1,92 @@
 +++
-title = 'Essentialist'
-date = 2025-09-19T23:41:45+01:00
+title = 'Essentialist — Plain-Text Markdown Flashcards with FSRS'
+description = 'Local-first spaced repetition flashcards in plain Markdown, powered by FSRS. Free, open-source apps for Linux, macOS, Windows, Android, and terminal.'
+date = 2026-06-06T00:00:00Z
 +++
 
-{{< inTextImg url="icons/icon.svg" height="128" alt="Logo of Essentialist" >}}
+<div class="hero">
 
-**Essentialist** is a minimalist, private, and cross-platform flashcard app
-designed for fluid studying and note-taking in Markdown. 🧠 It is an
-open-source program for [spaced repetition][1] (similar to
-[Anki](https://apps.ankiweb.net/)).
+# Spaced repetition in plain Markdown.
 
-[Download](https://github.com/essentialist-app/essentialist/releases/latest)
-the latest version.
+<p class="hero-sub">Local-first flashcards powered by FSRS. Write cards in any editor. Review on desktop, Android, or terminal.</p>
 
-{{< themeImage light="./question.png" dark="./question-dark.png" alt="screenshot of essentialist on Linux" >}}
+<div class="hero-actions">
+  <a class="hero-btn hero-btn-primary" href="#download">Download Essentialist</a>
+  <a class="hero-btn hero-btn-secondary" href="https://github.com/essentialist-app/essentialist">View Source on GitHub</a>
+</div>
 
-## Create Flashcards from Notes
+<p class="hero-trust">MIT Licensed · Zero Telemetry · Works Offline · Go + Fyne + TUI</p>
 
-Tired of creating flashcards in a separate app after taking notes? Essentialist
-makes it easy. Your flashcard decks are just simple Markdown files, which means
-you can create cards directly while taking notes. This is a perfect workflow
-for students and anyone who takes notes and wants to quickly turn them into
-study material. Each card is defined by a simple H2 header (`## Your Card
-Title`).
+</div>
 
-Because your decks are plain text files, they are:
+{{< themeImage light="./question.png" dark="./question-dark.png" alt="Essentialist desktop app showing a Markdown flashcard" >}}
 
-- Easy to manage: You can organize them with any file manager.
-- Future-proof: Plain text is a universal format.
-- Editable with any editor: Use your favorite text editor to make changes.
+## Why Essentialist
 
-Essentialist supports a variety of Markdown features, including lists, tables,
-emojis, and basic text styling (italic and bold). Please note that image
-support is not yet available.
+- **Plain-text longevity**: Store every deck as a standard `.md` file. Organize folders with Git, Syncthing, or any file manager.
+- **FSRS scheduling**: Schedule reviews with the [Free Spaced Repetition Scheduler (FSRS)](https://github.com/open-spaced-repetition/fsrs4anki) via `go-fsrs`.
+- **Pure-Go LaTeX math**: Render inline (`$...$`) and block (`$$...$$`) math expressions offline with no external LaTeX installation.
+- **Complete privacy**: Essentialist makes zero network requests. Your notes and review history stay on your device.
+- **Keyboard-driven**: Review cards quickly with `1–4` FSRS rating keys and light or dark themes.
 
-## Privacy and Simplicity at the Core
+## Markdown Card Syntax {#syntax}
 
-We believe your data should stay yours. Essentialist doesn't perform any
-network operations. It respects your privacy by keeping your data right where
-it belongs: on your device. There's no cloud, no sync service, and no data
-collection.
+Each deck is a plain-text [Markdown](https://en.wikipedia.org/wiki/Markdown) file (for example, `sample.md`). Put as many decks as you want in the same directory.
 
-The app features a minimalist user interface that's distraction-free and helps
-you focus on your learning. It includes a dark theme for comfortable late-night
-study sessions and robust keyboard bindings for quick navigation and
-interaction. For those who prefer the command line, there's also a companion
-terminal application.
-
-## Learn Anywhere, On Any Device
-
-Whether you're on your laptop, desktop, or phone, Essentialist has you covered.
-It's not just for Linux; it's also available on Windows, macOS, and Android,
-allowing you to study and review your flashcards in different environments
-without being locked into a single platform.
-
-The space repetition algorithm used is based on [SM-2][3].
-
-## Flash card syntax
-
-Each deck of cards is a plain text [Markdown][2] file with the extension `.md`
-(ex: `sample.md`). You can put all your decks in the same directory.
-
-Each card starts with a heading level 2 (line starting with `##`) defining the
-question. The answer is the content following (until the next heading level 2).
-
-Your progress is stored in a hidden file `.<deck file>.db` (ex:
-`.sample.md.db`).
-
-Example of a deck with 3 cards:
+Each card starts with a level-2 heading (`##`) for the question. Everything below it until the next `##` heading is the answer. Essentialist stores your review progress in a hidden sidecar file (`<dir>/.<deck>.db`, such as `.sample.md.db`), keeping your Markdown notes clean.
 
 ```markdown
-## Question: what format is used?
+## What format stores Essentialist decks?
 
-Questions and answers are in **Markdown**.
+Questions and answers live in plain **Markdown** files.
 
-## Are lists supported?
+## Which Markdown elements work?
 
-Yes, here is an example:
+- Lists and nested bullets
+- **Bold**, *italic*, and tables
+- Emojis like :rocket:
 
-- three
-- two
-- **one**
-- :rocket:
+## What is Euler's identity?
 
-## How to include a table in the answer?
+$$
+e^{i\pi} + 1 = 0
+$$
 
-Answer with a table.
-
-|  A  |  B  |
-| --- | --- |
-| 124 | 456 |
+Inline expressions such as $\pi = \frac{c}{d}$ also render directly.
 ```
 
-## Reporting Issues
+> **Note**: LaTeX math rendering runs in pure Go. Complex LaTeX environments and embedded images are not yet supported.
 
-If you find a bug or have a feature request, please open an issue on our
-[GitHub repository](https://github.com/essentialist-app/essentialist/issues).
+## Flashdown Terminal UI {#flashdown}
 
-[1]: https://en.wikipedia.org/wiki/Spaced_repetition
-[2]: https://en.wikipedia.org/wiki/Markdown
-[3]: https://en.wikipedia.org/wiki/SuperMemo#Description_of_SM-2_algorithm
+Prefer the command line? **Flashdown** is the companion Terminal User Interface (TUI) built on the same Go and FSRS core. It reads the exact same `.md` decks and `.db` sidecar files.
+
+Install Flashdown with Go:
+
+```shell
+go install github.com/essentialist-app/essentialist/cmd/flashdown@latest
+```
+
+Run a review session:
+
+```shell
+flashdown [-a] [-n <number of cards>] <deck_file> [<deck_file> ...]
+```
+
+![Flashdown terminal user interface showing a flashcard review](./flashdown-screenshot.png)
+
+## Download {#download}
+
+Get the latest prebuilt release from [GitHub Releases](https://github.com/essentialist-app/essentialist/releases/latest):
+
+| Platform | Package | Notes |
+| :--- | :--- | :--- |
+| **Linux** | `essentialist.flatpak` / `essentialist-linux` | Flatpak bundle (Wayland + X11) or standalone amd64 binary |
+| **macOS** | `Essentialist.dmg` | Drag-and-drop macOS application bundle |
+| **Windows** | `essentialist.exe` | Standalone x64 executable |
+| **Android** | `Essentialist.apk` | Sideloadable APK; import decks from local storage |
+| **Terminal (TUI)** | `flashdown` | `go install github.com/essentialist-app/essentialist/cmd/flashdown@latest` |
+
+## Contributing & Issues
+
+Essentialist is free, open-source software under the MIT license. Report bugs or request features on [GitHub Issues](https://github.com/essentialist-app/essentialist/issues).
